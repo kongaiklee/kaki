@@ -1,0 +1,163 @@
+<!doctype html>
+<!-- Kaki. The brand is ONE attribute: <html data-brand="..."> (values and their Google Fonts lines are in the header
+     of styles.css), plus that brand's fonts <link> below. Kong picked Golden Hour (hack-cpo 19:1x, "let's go with sunset"). -->
+<html lang="en" data-brand="golden-hour">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2B1D3F">
+  <title>Kaki - your walking buddy</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Where the page asks for the Realtime key. Same-origin by default; on a ChatGPT Site that cannot run api/,
+       set content to the Vercel function's full URL, e.g. https://<project>.vercel.app/api/session -->
+  <meta name="kaki-session-url" content="/api/session">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Brand fonts: Golden Hour's line from the top of styles.css. -->
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+  <!-- views.css: the two full-screen views (map first, voice pill). After styles.css; uses its brand tokens. -->
+  <link rel="stylesheet" href="views.css">
+  <!-- intro.css: the cover (also the loading screen) and the intro steps, on Golden Hour's live sky tokens. -->
+  <link rel="stylesheet" href="intro.css">
+</head>
+<body data-moment="ready" data-voice="idle" data-mode="play" data-view="map">
+  <!-- Two full-screen views, never half and half (Kong 19:39, "Map first, voice pill"):
+       data-view="map": the map fills the screen; step chip top-left; mark + GPS top-right; the voice pill at the bottom.
+       data-view="talk": opened by tapping the pill; big orb, the transcript, the counter, the chips, every button. -->
+  <!-- Onboarding (Kong 20:00: "a nice cover screen ... they can put their name ... introduce themselves"). The cover is
+       also the loading screen; intro.js runs the steps. No account, password or email: nothing to sign in to. -->
+  <div id="intro" class="intro" data-step="cover">
+    <div class="intro-card">
+      <section class="intro-step" data-step="cover">
+        <div class="orb intro-orb" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ball"></span></div>
+        <div class="mark intro-mark" aria-label="kaki">kak<span class="mark-i">&#305;<span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span></span></div>
+        <p class="intro-line">10,000 steps, without the workout.</p>
+        <button id="intro-start" class="btn btn-talk intro-btn" type="button" disabled>Loading the map...</button>
+        <button id="intro-reset" class="intro-link" type="button" hidden>Not you?</button>
+        <p class="intro-small">No account needed tonight.</p>
+      </section>
+      <section class="intro-step" data-step="name">
+        <h2 class="intro-q">What should Kaki call you?</h2>
+        <input id="intro-name" class="intro-input" type="text" maxlength="30" autocomplete="given-name" placeholder="Your first name" enterkeyhint="next">
+        <div class="intro-actions"><button class="btn btn-talk intro-btn" type="button" data-next>Next</button><button class="intro-link" type="button" data-skip>Skip</button></div>
+      </section>
+      <section class="intro-step" data-step="home">
+        <h2 class="intro-q">Where's home?</h2>
+        <p class="intro-p">Your home station, so the walk ends at your train.</p>
+        <input id="intro-home" class="intro-input" type="text" maxlength="40" value="Bishan" placeholder="Home station" enterkeyhint="next">
+        <div class="intro-actions"><button class="btn btn-talk intro-btn" type="button" data-next>Next</button><button class="intro-link" type="button" data-skip>Skip</button></div>
+      </section>
+      <section class="intro-step" data-step="perms">
+        <h2 class="intro-q">What Kaki uses</h2>
+        <p class="intro-p">Your mic, so you can talk. Your location, for Live walks. Nothing is stored except on this phone.</p>
+        <div class="intro-actions"><button class="btn btn-talk intro-btn" type="button" data-next>Got it</button><button class="intro-link" type="button" data-skip>Skip</button></div>
+      </section>
+      <section class="intro-step" data-step="ready">
+        <div class="orb intro-orb small" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ball"></span></div>
+        <h2 id="intro-hi" class="intro-q">Hi there.</h2>
+        <p class="intro-p">Ready when you are.</p>
+        <div class="intro-actions"><button id="intro-go" class="btn btn-talk intro-btn" type="button">Let's walk</button></div>
+      </section>
+      <div class="intro-dots" aria-hidden="true"><i data-d="name"></i><i data-d="home"></i><i data-d="perms"></i><i data-d="ready"></i></div>
+    </div>
+  </div>
+
+  <div id="map" aria-label="Map of the walk"></div>
+
+  <header class="top">
+    <div id="step-chip" class="step-chip" role="status"><b id="step-chip-n">2,140</b> of 10,000</div>
+    <div class="top-right">
+      <div class="mark-chip"><div id="mark" class="mark" title="kaki" aria-label="kaki">kak<span class="mark-i">&#305;<span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span></span></div></div>
+      <!-- app.js sets data-state="searching|live|weak" and the word inside. Shown only when body[data-mode="live"]. -->
+      <div id="gps-state" class="gps-state" data-state="searching" role="status">GPS searching</div>
+    </div>
+  </header>
+
+  <section id="talk-view" class="talk-view" aria-label="Talk to Kaki">
+    <div class="talk-inner">
+      <div class="talk-head">
+        <button id="map-back" class="map-back" type="button" aria-label="Back to the map">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg><span>Map</span>
+        </button>
+        <div id="place-time" class="place-time">--:--</div>
+      </div>
+      <div id="orb" class="orb" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ball"></span></div>
+      <div id="transcript" class="transcript" aria-live="polite"></div>
+      <!-- Earphones: no echo, so no mic gate, no lost words, and you can talk over Kaki. app.js keeps the other URL switches. -->
+      <a id="duplex-link" class="duplex-link" href="?duplex=full">On earphones? Full duplex</a>
+      <section class="card steps-card" aria-label="Steps today">
+        <div class="label">Steps today</div>
+        <div id="steps-count" class="steps-count">2,140</div>
+        <div id="steps-sub" class="steps-sub">of 10,000 &middot; 7,860 to go</div>
+        <div class="bar" role="img" aria-label="Steps bar">
+          <span id="bar-today" class="seg seg-today"></span><span id="bar-walk" class="seg seg-walk"></span><span id="bar-home" class="seg seg-home"></span>
+          <span id="bar-tick" class="tick"></span>
+        </div>
+        <div class="rows">
+          <div id="row-today" class="row"><span class="k">So far today</span><span class="val">2,140</span></div>
+          <div id="row-walk" class="row"><span class="k">This walk</span><span class="val">-</span></div>
+          <div id="row-home" class="row"><span class="k">Your stop to your door</span><span class="val">-</span></div>
+          <div id="row-total" class="row total"><span class="k">At your door</span><span class="val">-</span></div>
+        </div>
+        <div id="chips" class="chips"><span class="chip empty">No walk planned yet</span></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- The dock: the voice pill in Map view (tap it outside the buttons to open Talk view); the full button bar in Talk view. -->
+  <div id="dock" class="dock">
+    <div id="pill-open" class="pill-line" role="button" tabindex="0" aria-label="Open Kaki">
+      <span class="orb-mini" aria-hidden="true"><span class="ring r1"></span></span>
+      <span class="pill-text">
+        <span id="caption-label" class="caption-label">Kaki</span>
+        <span id="caption" class="caption">Press Talk and tell me you're done for the day.</span>
+      </span>
+      <!-- CD6 3: shows the tap opens the full conversation -->
+      <span class="pill-more" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.4 15.4 12 10.8l4.6 4.6L18 14l-6-6-6 6z"/></svg></span>
+    </div>
+    <div class="buttons">
+      <button id="talk-btn" class="btn btn-talk" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+        <span class="btn-text">Talk</span>
+      </button>
+      <button id="play-btn" class="btn btn-play" type="button" disabled aria-label="Play">
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+        <svg class="i-replay" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"/></svg>
+        <span class="btn-text">Play</span>
+      </button>
+      <!-- Live: switches the walk from Play to the phone's GPS. app.js sets body[data-mode="live"] and the text. -->
+      <button id="live-btn" class="btn btn-small btn-live" type="button" aria-pressed="false">
+        <span class="live-dot" aria-hidden="true"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+        <span class="btn-text">Live walk</span>
+      </button>
+      <!-- Demo friend: app/friend.js (Codex). friend.js sets aria-pressed="true" once Sam is walking over. -->
+      <button id="friend-btn" class="btn btn-small btn-friend" type="button" aria-pressed="false">
+        <span class="friend-swatch" aria-hidden="true"></span>
+        <span class="btn-text">Add friend</span>
+      </button>
+      <!-- Demo work email: app/email.js. Simulated; nothing is ever sent. -->
+      <button id="email-btn" class="btn btn-small btn-email" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 2v.4l8 5 8-5V7H4Zm16 2.75-8 5-8-5V17h16V9.75Z"/></svg>
+        <span class="btn-text">Email</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <!-- sky.js (CD4): Golden Hour's colours follow the sun. Loads before app.js; app.js drives it during Play. -->
+  <script src="sky.js"></script>
+  <script src="app.js"></script>
+  <!-- friend.js: the demo friend Sam (simulated), built only on window.kaki. -->
+  <script src="friend.js" defer onerror="this.remove()"></script>
+  <!-- email.js: the simulated work email, built only on window.kaki. -->
+  <script src="email.js" defer></script>
+  <!-- intro.js: the cover and the intro steps; name and home station stay in this phone's localStorage. -->
+  <script src="intro.js" defer></script>
+</body>
+</html>
