@@ -1,0 +1,453 @@
+/* Kaki - CD1 shell styles. Phone first (390x844); stage desktop (1440x900) at the end.
+   Built on TM's 19:03 styles.css and the DOM contract in nodes/cpo/MANDATES_2026-11-28.md.
+
+   THE BRAND SWAP: every colour, font and radius below comes from the tokens in the first block. Kong's pick from
+   the eight directions (https://claude.ai/artifact/K481oTZ9jLnLeJRCj1oBXL) is ONE attribute on <html>:
+     <html lang="en" data-brand="pack|golden-hour|trail|step-club|shophouse|stroll|two-paths|buddy">
+   plus that brand's Google Fonts line in index.html (each block names its families). No attribute = pack.
+   app.js reads --route, --route-casing, --friend and --train with getComputedStyle on <html>, so the map lines
+   follow the pick. Set data-brand BEFORE app.js draws the route (it is in the static HTML, so it is). */
+
+/* ---------- Brand tokens: 1 Kaki Pack (default) ---------- */
+:root {
+  --ink: #16201D;          /* text, steps already done, the you-dot */
+  --page: #FBF6EC;         /* page tint, chips */
+  --paper: #FFFFFF;        /* the sheet and cards */
+  --accent: #FF5A36;       /* this walk, Talk, Kaki's label */
+  --glow: #FFB23E;         /* the orb's highlight */
+  --goal: #0E7C6B;         /* the train, goal reached */
+  --track: #E9E3D6;        /* empty bar, hairlines */
+  --mute: #6B736F;         /* small labels */
+  --on-accent: #FFFFFF;    /* text on Talk */
+  --on-ink: #FFFFFF;       /* text on ink fills */
+  --label: #E5482A;        /* Kaki's caption label, steps-sub (accent darkened for small text) */
+  /* Map lines - app.js reads these four (DOM contract). */
+  --route: #FF5A36;
+  --route-casing: #FFFFFF;
+  --friend: #2F6FDE;
+  --train: #0E7C6B;
+  --on-friend: #FFFFFF;
+  /* GPS state (semantic, not brand) */
+  --gps-search: #E59A1A;
+  --gps-live: #12A15F;
+  --gps-weak: #E5482A;
+  /* Map tone */
+  --map-bg: #EDE8DD;
+  --tiles-filter: grayscale(0.9) sepia(0.14) contrast(0.92) brightness(1.05);
+  /* Type */
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --caption-font: var(--display);
+  --display-weight: 700;
+  --caption-weight: 500;
+  --mark-style: normal;
+  --mark-transform: none;
+  /* Shape */
+  --r-sheet: 28px;
+  --r-card: 24px;
+  --r-btn: 999px;
+  --r-chip: 999px;
+  --shadow: 0 10px 30px rgba(22, 32, 29, 0.10), 0 2px 6px rgba(22, 32, 29, 0.06);
+  --sheet-shadow: 0 -6px 24px rgba(22, 32, 29, 0.08);
+  color-scheme: light;
+}
+
+/* 2 Golden Hour - fonts: family=Fraunces:ital,wght@0,600;1,600&family=Manrope:wght@400;500;600;700 */
+:root[data-brand="golden-hour"] {
+  --ink: #F8E9D2; --page: #45305F; --paper: #2B1D3F; --accent: #FF9F1C; --glow: #F2545B; --goal: #A99CEB;
+  --track: #45305F; --mute: #B9AACB; --on-accent: #2B1D3F; --on-ink: #2B1D3F; --label: #FF9F1C;
+  --route: #FF9F1C; --route-casing: #2B1D3F; --friend: #F2545B; --train: #A99CEB; --on-friend: #FFFFFF;
+  --map-bg: #2E2340; --tiles-filter: invert(1) hue-rotate(200deg) brightness(0.62) saturate(0.55) sepia(0.25);
+  --display: "Fraunces", Georgia, serif; --body: "Manrope", system-ui, sans-serif;
+  --caption-font: var(--display); --display-weight: 600; --caption-weight: 600; --mark-style: italic;
+  --r-sheet: 32px; --shadow: 0 10px 30px rgba(0,0,0,.35); --sheet-shadow: 0 -6px 24px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
+/* 3 Trail Marker - fonts: family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700 */
+:root[data-brand="trail"] {
+  --ink: #142019; --page: #E5E9DD; --paper: #EEF1EA; --accent: #1F4D3A; --glow: #F4C531; --goal: #7A5A3C;
+  --track: #D5DCCD; --mute: #56655B; --on-accent: #EEF1EA; --on-ink: #F4C531; --label: #7A5A3C;
+  --route: #1F4D3A; --route-casing: #F4C531; --friend: #7A5A3C; --train: #7A5A3C; --on-friend: #FFFFFF;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif; --body: "Barlow", system-ui, sans-serif;
+  --caption-font: var(--body); --caption-weight: 500; --mark-transform: uppercase;
+  --r-sheet: 12px; --r-card: 12px; --r-btn: 10px; --r-chip: 6px;
+}
+/* 4 Step Club - fonts: family=Unbounded:wght@700;800&family=Work+Sans:wght@400;500;600;700 */
+:root[data-brand="step-club"] {
+  --ink: #0B0D1A; --page: #EEF1FF; --paper: #FFFFFF; --accent: #2340F5; --glow: #FF4F9A; --goal: #E0A800;
+  --track: #E4E8FB; --mute: #5A5F7A; --on-accent: #FFFFFF; --on-ink: #FFFFFF; --label: #2340F5;
+  --route: #2340F5; --route-casing: #FFFFFF; --friend: #FF4F9A; --train: #FFD23F; --on-friend: #FFFFFF;
+  --display: "Unbounded", system-ui, sans-serif; --body: "Work Sans", system-ui, sans-serif;
+  --caption-font: var(--body); --display-weight: 800; --caption-weight: 600;
+  --r-card: 16px; --r-btn: 16px; --r-chip: 8px;
+}
+/* 5 Shophouse - fonts: family=Young+Serif&family=Nunito+Sans:wght@400;600;700 */
+:root[data-brand="shophouse"] {
+  --ink: #20262B; --page: #D8EEDF; --paper: #FFF8EE; --accent: #17706E; --glow: #E36F96; --goal: #C9922E;
+  --track: #EFE3D2; --mute: #66605A; --on-accent: #FFF8EE; --on-ink: #FFFFFF; --label: #C24F78;
+  --route: #17706E; --route-casing: #FFFFFF; --friend: #E36F96; --train: #C9922E; --on-friend: #FFFFFF;
+  --display: "Young Serif", Georgia, serif; --body: "Nunito Sans", system-ui, sans-serif;
+  --caption-font: var(--body); --display-weight: 400; --caption-weight: 600;
+  --r-sheet: 26px; --r-btn: 14px;
+}
+/* 6 Stroll - fonts: family=Quicksand:wght@500;700&family=Nunito:wght@400;600;700;800 */
+:root[data-brand="stroll"] {
+  --ink: #2D2440; --page: #F2F0F9; --paper: #F6F4FD; --accent: #8F7CF0; --glow: #FFB49A; --goal: #3FAF86;
+  --track: #E6E1F5; --mute: #6E6685; --on-accent: #FFFFFF; --on-ink: #FFFFFF; --label: #6F5CDB;
+  --route: #8F7CF0; --route-casing: #FFFFFF; --friend: #F08A6C; --train: #6FCBA6; --on-friend: #FFFFFF;
+  --display: "Quicksand", system-ui, sans-serif; --body: "Nunito", system-ui, sans-serif;
+  --caption-font: var(--body); --caption-weight: 600; --r-sheet: 36px;
+}
+/* 7 Two Paths - fonts: family=Sora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700 */
+:root[data-brand="two-paths"] {
+  --ink: #F4F6FB; --page: #2A3766; --paper: #121C3D; --accent: #FF7A1A; --glow: #E5358C; --goal: #E5358C;
+  --track: #2A3766; --mute: #A3ACC8; --on-accent: #121C3D; --on-ink: #121C3D; --label: #F25AA3;
+  --route: #FF7A1A; --route-casing: #121C3D; --friend: #3FA9F5; --train: #E5358C; --on-friend: #121C3D;
+  --map-bg: #17224A; --tiles-filter: invert(1) hue-rotate(190deg) brightness(0.7) saturate(0.6);
+  --display: "Sora", system-ui, sans-serif; --body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --caption-font: var(--body); --caption-weight: 600; --r-sheet: 24px;
+  --shadow: 0 10px 30px rgba(0,0,0,.4); --sheet-shadow: 0 -6px 24px rgba(0,0,0,.4);
+  color-scheme: dark;
+}
+/* 8 Buddy - fonts: family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800 */
+:root[data-brand="buddy"] {
+  --ink: #2E2219; --page: #FFF1C7; --paper: #FFFDF6; --accent: #2FA866; --glow: #FFC83D; --goal: #1E8FC4;
+  --track: #F0E9D8; --mute: #75685C; --on-accent: #FFFFFF; --on-ink: #FFFFFF; --label: #D2452F;
+  --route: #2FA866; --route-casing: #FFFFFF; --friend: #E2553F; --train: #8CD3F8; --on-friend: #FFFFFF;
+  --display: "Baloo 2", system-ui, sans-serif; --body: "Nunito", system-ui, sans-serif;
+  --caption-font: var(--body); --display-weight: 800; --caption-weight: 700;
+  --r-sheet: 32px; --r-btn: 20px; --r-chip: 12px;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { height: 100%; }
+body {
+  min-height: 100%;
+  display: flow-root; /* stops the sheet's top margin collapsing through body (TM 19:03) */
+  font-family: var(--body);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Map ---------- */
+#map { position: fixed; inset: 0; z-index: 0; background: var(--map-bg); }
+.tiles-muted { filter: var(--tiles-filter); }
+.fade { display: none; }
+.pill-short { display: none; }
+.leaflet-control-attribution { font: 11px var(--body); background: color-mix(in srgb, var(--paper) 85%, transparent) !important; color: var(--ink) !important; }
+.leaflet-control-attribution a { color: var(--ink) !important; }
+.leaflet-control-zoom { display: none; }
+@media (max-width: 899px) {
+  .stop-pill .pill-full { display: none; }
+  .stop-pill .pill-short { display: inline; }
+  .stop-pill { font-size: 12px; padding: 5px 9px; }
+  #map .leaflet-top.leaflet-right { top: calc(max(16px, env(safe-area-inset-top)) + 44px); }
+}
+
+/* ---------- Top: mark + time ---------- */
+.top {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(20px, env(safe-area-inset-left)); right: max(20px, env(safe-area-inset-right));
+  display: flex; align-items: center; justify-content: space-between;
+  z-index: 10; pointer-events: none;
+}
+.mark {
+  pointer-events: auto;
+  font: var(--mark-style) var(--display-weight) 36px/1 var(--display);
+  text-transform: var(--mark-transform);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  user-select: none; cursor: default;
+  text-shadow: 0 0 12px color-mix(in srgb, var(--paper) 70%, transparent);
+}
+.mark-i { position: relative; display: inline-block; }
+.mark-i .dot { position: absolute; border-radius: 50%; background: var(--accent); }
+.mark-i .d1 { width: 0.2em; height: 0.2em; left: 50%; top: -0.02em; transform: translateX(-50%); }
+.mark-i .d2 { width: 0.11em; height: 0.11em; left: 1.0em; top: -0.12em; opacity: 0.55; }
+.mark-i .d3 { width: 0.07em; height: 0.07em; left: 1.25em; top: -0.24em; opacity: 0.3; }
+.place-time {
+  font: 600 15px var(--body);
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 999px;
+  padding: 8px 14px;
+  box-shadow: var(--shadow);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Sheet (phone) ---------- */
+/* The map fills the screen behind a sheet pinned to the bottom at its natural height, so Talk, Play, Live and
+   the friend button stay in thumb reach and nothing scrolls sideways. */
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+  max-height: 74vh; overflow-y: auto;
+  background: var(--paper);
+  border-radius: var(--r-sheet) var(--r-sheet) 0 0;
+  padding: 18px max(20px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  box-shadow: var(--sheet-shadow);
+}
+.card { background: var(--paper); }
+.label, .caption-label {
+  font: 700 12px var(--body);
+  text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--mute);
+}
+.steps-count {
+  font: var(--display-weight) 60px/1 var(--display);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  margin: 4px 0 2px;
+  color: var(--ink);
+  transition: color 0.4s;
+}
+.steps-sub { font: 600 15px var(--body); color: var(--label); }
+body[data-moment="ready"] .steps-sub { color: var(--mute); }
+.goal-hit .steps-count, .goal-hit .steps-sub { color: var(--goal); }
+
+.bar {
+  position: relative; height: 14px; margin: 14px 0 12px;
+  background: var(--track); border-radius: 999px;
+  display: flex; overflow: visible;
+}
+.seg { display: block; height: 100%; width: 0; transition: width 0.25s linear; }
+.seg-today { background: var(--ink); border-radius: 999px 0 0 999px; }
+.seg-walk { background: var(--accent); }
+.seg-home { background: var(--goal); border-radius: 0 999px 999px 0; }
+.tick { position: absolute; top: -5px; width: 2px; height: 24px; background: var(--mute); border-radius: 2px; display: none; }
+body:not([data-moment="ready"]) .tick { display: block; }
+body[data-mode="live"] .tick { display: none; }
+
+.rows { display: none; }
+.row { display: flex; justify-content: space-between; font-size: 14px; padding: 5px 0; border-bottom: 1px solid var(--track); }
+.row .k { color: var(--mute); }
+.row .val { font-weight: 600; font-variant-numeric: tabular-nums; }
+.row.total { border-bottom: 0; }
+.row.total .val { color: var(--goal); }
+#row-walk .val { color: var(--label); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 600 13.5px var(--body);
+  padding: 6px 12px; border-radius: var(--r-chip);
+  background: var(--page); color: var(--ink);
+  border: 1px solid var(--track);
+}
+.chip.empty { color: var(--mute); background: transparent; border-style: dashed; }
+.chip.topic { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.chip svg { width: 15px; height: 15px; fill: var(--train); }
+.chip.friend { background: var(--friend); color: var(--on-friend); border-color: var(--friend); }
+
+/* ---------- Kaki's bar ---------- */
+.kaki-bar { margin-top: 14px; }
+.kaki-line { display: flex; gap: 14px; align-items: flex-start; }
+.orb { position: relative; flex: 0 0 56px; width: 56px; height: 56px; }
+.orb .ball {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--glow) 40%, #fff) 0%, var(--glow) 30%, var(--accent) 80%);
+  filter: saturate(0.75) brightness(0.97);
+  transition: filter 0.3s;
+}
+.orb .ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; }
+body[data-voice="listening"] .orb .ball, body[data-voice="speaking"] .orb .ball { filter: none; }
+body[data-voice="speaking"] .orb .ring { animation: pulse 1.2s ease-out infinite; }
+body[data-voice="speaking"] .orb .r2 { animation-delay: 0.6s; }
+body[data-moment="arrived"] .orb .r1 { border-color: var(--goal); }
+body[data-moment="arrived"] .orb .r2 { border-color: var(--glow); }
+@keyframes pulse { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(1.7); opacity: 0; } }
+.caption-wrap { flex: 1; min-width: 0; }
+.caption-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.caption-label { color: var(--label); }
+.caption {
+  font: var(--caption-weight) 16px/1.35 var(--caption-font);
+  font-style: var(--mark-style);
+  color: var(--ink);
+  margin-top: 4px;
+  max-height: calc(1.35em * 4);
+  overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical;
+}
+
+/* GPS state: a small chip beside Kaki's label, only in Live mode.
+   app.js sets data-state="searching|live|weak" on #gps-state (text inside is the human word). */
+.gps-state {
+  display: none; align-items: center; gap: 6px;
+  font: 700 11px var(--body); letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 9px 3px 7px; border-radius: 999px;
+  background: var(--page); color: var(--ink);
+  border: 1px solid var(--track);
+}
+.gps-state::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gps-search); }
+body[data-mode="live"] .gps-state { display: inline-flex; }
+.gps-state[data-state="searching"]::before { background: var(--gps-search); animation: blink 1s ease-in-out infinite; }
+.gps-state[data-state="live"]::before { background: var(--gps-live); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gps-live) 30%, transparent); }
+.gps-state[data-state="weak"]::before { background: var(--gps-weak); }
+.gps-state[data-state="weak"] { color: var(--gps-weak); border-color: color-mix(in srgb, var(--gps-weak) 45%, transparent); }
+@keyframes blink { 50% { opacity: 0.25; } }
+
+/* ---------- Buttons: one grid, thumb zone ----------
+   Phone, play mode:  [ Talk ][ Play ]   54 px
+                      [ Live ][ Friend ] 44 px
+   Phone, live mode:  [ Talk ][ Live (on) ]  - Play steps aside, Live takes its place
+                      [ Friend, full width ] */
+.buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.btn {
+  height: 54px; min-width: 0;
+  border-radius: var(--r-btn);
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  font: 700 17px var(--body);
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  white-space: nowrap;
+}
+.btn svg { width: 21px; height: 21px; flex: none; }
+.btn-talk { background: var(--accent); color: var(--on-accent); border: 0; box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 30%, transparent); }
+.btn-talk svg { fill: var(--on-accent); }
+body[data-voice="listening"] .btn-talk, body[data-voice="speaking"] .btn-talk { background: var(--ink); color: var(--paper); box-shadow: 0 0 0 3px var(--accent); }
+body[data-voice="listening"] .btn-talk svg, body[data-voice="speaking"] .btn-talk svg { fill: var(--paper); }
+body.connecting .btn-talk { opacity: 0.7; }
+.btn-play { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); }
+.btn-play svg { fill: var(--ink); display: none; }
+.btn-play[data-icon="play"] .i-play, .btn-play[data-icon="pause"] .i-pause, .btn-play[data-icon="replay"] .i-replay { display: block; }
+.btn-play:not([data-icon]) .i-play { display: block; }
+.btn-play:disabled { opacity: 0.35; cursor: default; }
+
+.btn-small { height: 44px; font-size: 15px; gap: 7px; }
+.btn-small svg { width: 18px; height: 18px; }
+.btn-live { background: var(--page); color: var(--ink); border: 1px solid var(--track); }
+.btn-live svg { fill: var(--ink); }
+.btn-live .live-dot { display: none; width: 9px; height: 9px; border-radius: 50%; background: var(--gps-live); flex: none; }
+.btn-friend { background: var(--page); color: var(--ink); border: 1px solid var(--track); }
+.btn-friend .friend-swatch { width: 14px; height: 14px; border-radius: 50%; background: var(--friend); box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--friend); flex: none; }
+.btn-friend:disabled { opacity: 0.45; cursor: default; }
+.btn-friend[aria-pressed="true"] { background: var(--friend); color: var(--on-friend); border-color: var(--friend); }
+
+body[data-mode="live"] #play-btn { display: none; }
+body[data-mode="live"] #live-btn {
+  grid-column: 2; grid-row: 1;
+  height: 54px; font-size: 17px;
+  background: var(--ink); color: var(--paper); border-color: var(--ink);
+}
+body[data-mode="live"] #live-btn svg { fill: var(--paper); }
+body[data-mode="live"] #live-btn .live-dot { display: block; background: var(--gps-live); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gps-live) 35%, transparent); animation: blink 1.4s ease-in-out infinite; }
+body[data-mode="live"] #friend-btn { grid-column: 1 / -1; }
+
+/* ---------- Leaflet markers (divIcon classes from the DOM contract) ---------- */
+.leaflet-div-icon { background: transparent; border: 0; }
+.pill-icon { width: auto !important; height: auto !important; }
+.start-marker { width: 18px; height: 18px; border-radius: 50%; background: var(--ink); border: 3px solid var(--paper); box-shadow: 0 1px 4px rgba(0,0,0,0.3); }
+.stop-marker {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--paper); border: 3px solid var(--route);
+  display: grid; place-items: center;
+  font: 800 13px var(--body); color: var(--route);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+}
+.stop-marker.passed { background: var(--route); color: var(--paper); }
+.end-marker { width: 40px; height: 40px; border-radius: 50%; background: var(--train); border: 3px solid var(--paper); display: grid; place-items: center; box-shadow: 0 1px 5px rgba(0,0,0,0.3); }
+.end-marker svg { width: 20px; height: 20px; fill: var(--paper); }
+.you-marker {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--ink); border: 4px solid var(--paper);
+  box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 25%, transparent), 0 1px 4px rgba(0,0,0,0.3);
+}
+/* Sam: a smaller filled dot in --friend with his initial, so two dots side by side never read as one.
+   TM/Codex divIcon html: <div class="friend-marker">S</div>, iconSize [24,24], anchor [12,12]. */
+.friend-marker {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--friend); border: 3px solid var(--paper);
+  display: grid; place-items: center;
+  font: 800 11px/1 var(--body); color: var(--on-friend);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--friend) 22%, transparent), 0 1px 4px rgba(0,0,0,0.3);
+}
+.stop-pill, .friend-pill {
+  display: inline-block; white-space: nowrap;
+  font: 600 13px var(--body);
+  padding: 6px 11px; border-radius: 999px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+}
+.stop-pill { background: var(--paper); color: var(--ink); }
+.friend-pill { background: var(--friend); color: var(--on-friend); font-weight: 700; }
+
+/* ---------- Desktop / stage, 1440x900 ---------- */
+@media (min-width: 900px) {
+  #map .leaflet-top.leaflet-right { top: 0; }
+  .fade {
+    display: block; position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--paper) 72%, transparent) 0%, transparent 50%),
+      linear-gradient(0deg, color-mix(in srgb, var(--paper) 60%, transparent) 0%, transparent 30%);
+  }
+  .top { top: 28px; left: 36px; right: 36px; justify-content: flex-start; gap: 18px; }
+  .mark { font-size: 40px; }
+  .sheet { margin: 0; padding: 0; background: none; box-shadow: none; position: static; max-height: none; overflow: visible; border-radius: 0; }
+  .card { position: fixed; z-index: 5; border-radius: var(--r-card); box-shadow: var(--shadow); }
+  .steps-card { left: 36px; top: 92px; width: 400px; padding: 28px; }
+  .steps-count { font-size: 96px; }
+  .rows { display: block; margin: 4px 0 14px; }
+  body[data-moment="ready"] .rows { display: none; }
+  .kaki-bar { margin: 0; left: 472px; right: 36px; bottom: 32px; padding: 20px 24px; display: flex; align-items: center; gap: 24px; }
+  .kaki-line { flex: 1; align-items: center; gap: 20px; }
+  .orb { flex-basis: 84px; width: 84px; height: 84px; }
+  .caption { font-size: 21px; max-height: calc(1.35em * 5); -webkit-line-clamp: 5; }
+  .buttons { margin: 0; flex: 0 0 360px; }
+  .btn { height: 56px; }
+  .btn-small { height: 42px; }
+  .leaflet-control-attribution { margin-bottom: 4px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-voice="speaking"] .orb .ring, .gps-state[data-state="searching"]::before, body[data-mode="live"] #live-btn .live-dot { animation: none; }
+  .seg { transition: none; }
+}
+
+/* ---------- CD4: the sky (Kong, hack-cpo 19:1x: "the shading of the app ... is reminiscent of the color of the sky") ----------
+   Golden Hour only. Five stops; sky.js sets data-sky and blends between them by the clock (the Play walk's clock, or
+   the real one). Surfaces blend; text colours snap to the neighbour that reads better, so text is never mid-fade.
+   The map lines stay one set across the sky (vivid orange on a white casing, rose for Sam, violet for the train), so
+   app.js reads them once and never restyles a polyline. The map darkens through --sky-* numbers in --tiles-filter. */
+:root[data-brand="golden-hour"][data-sky] {
+  --route: #F7780F; --route-casing: #FFFFFF; --friend: #E2337A; --on-friend: #FFFFFF; --train: #7B62E0;
+  --tiles-filter: grayscale(var(--sky-g)) sepia(var(--sky-s)) hue-rotate(calc(var(--sky-h) * 1deg)) saturate(var(--sky-x)) brightness(var(--sky-b)) contrast(var(--sky-c));
+}
+/* day: a warm orange afternoon */
+:root[data-brand="golden-hour"][data-sky="day"] {
+  --paper: #FFF2E2; --page: #FFE0BD; --track: #F5D2AA; --glow: #FFC15E; --accent: #FF8A1F; --goal: #6A52C8; --map-bg: #F4E2CC;
+  --ink: #3A1F0B; --mute: #8A5B36; --label: #B4500A; --on-ink: #FFF2E2; --on-accent: #2E1606;
+  --sky-g: 0.3; --sky-s: 0.35; --sky-h: -10; --sky-x: 1.3; --sky-b: 1.03; --sky-c: 0.95;
+  color-scheme: light;
+}
+/* golden: the hour before sunset */
+:root[data-brand="golden-hour"][data-sky="golden"] {
+  --paper: #F8D9A6; --page: #EFC385; --track: #E5B97C; --glow: #FFB347; --accent: #F08A12; --goal: #5B45B8; --map-bg: #E9CFA4;
+  --ink: #34200C; --mute: #73502C; --label: #9A4708; --on-ink: #F8D9A6; --on-accent: #2B1606;
+  --sky-g: 0.5; --sky-s: 0.6; --sky-h: -6; --sky-x: 1.45; --sky-b: 0.93; --sky-c: 0.97;
+  color-scheme: light;
+}
+/* sunset: golden brown */
+:root[data-brand="golden-hour"][data-sky="sunset"] {
+  --paper: #5A3418; --page: #76471F; --track: #76471F; --glow: #F2545B; --accent: #FF9F1C; --goal: #C7B8FF; --map-bg: #4A2C14;
+  --ink: #FCE8CC; --mute: #DDB78E; --label: #FFB347; --on-ink: #3A1F0B; --on-accent: #2B1606;
+  --sky-g: 0.6; --sky-s: 0.8; --sky-h: -14; --sky-x: 1.5; --sky-b: 0.58; --sky-c: 1.08;
+  color-scheme: dark;
+}
+/* dusk: Golden Hour's own plum */
+:root[data-brand="golden-hour"][data-sky="dusk"] {
+  --paper: #2B1D3F; --page: #45305F; --track: #45305F; --glow: #F2545B; --accent: #FF9F1C; --goal: #A99CEB; --map-bg: #2E2340;
+  --ink: #F8E9D2; --mute: #B9AACB; --label: #FF9F1C; --on-ink: #2B1D3F; --on-accent: #2B1D3F;
+  --sky-g: 0.75; --sky-s: 0.6; --sky-h: -70; --sky-x: 1.1; --sky-b: 0.4; --sky-c: 1.18;
+  color-scheme: dark;
+}
+/* night */
+:root[data-brand="golden-hour"][data-sky="night"] {
+  --paper: #161226; --page: #272042; --track: #272042; --glow: #F2545B; --accent: #FF9F1C; --goal: #A99CEB; --map-bg: #120F20;
+  --ink: #EDE6F7; --mute: #A49CBF; --label: #FFB347; --on-ink: #161226; --on-accent: #161226;
+  --sky-g: 0.85; --sky-s: 0.45; --sky-h: -100; --sky-x: 0.9; --sky-b: 0.4; --sky-c: 1.12;
+  color-scheme: dark;
+}
