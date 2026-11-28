@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+.git
+.vercel
+AGENTS.md
+dev-server.mjs
+node_modules
+*.log
