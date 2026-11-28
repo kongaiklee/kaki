@@ -1,0 +1,9 @@
+{
+  "name": "kaki",
+  "private": true,
+  "type": "module",
+  "description": "Kaki, a voice walking buddy. No dependencies, no build step.",
+  "scripts": {
+    "dev": "node dev-server.mjs"
+  }
+}
