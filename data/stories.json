@@ -1,0 +1,245 @@
+{
+  "_meta": {
+    "source": "nodes/cpo/brief/HACKATHON_VOICE_2026-11-28/ROUTE_AND_STORIES.md section D (facts) and route.geojson (stop ids, names, order)",
+    "rule": "Facts copied verbatim from the markdown bullets, markdown bold removed. No new facts. Each fact carries its own source inside its text. Items marked [secondary] come from a secondary source.",
+    "built_by": "nodes/research/tools/stories_to_json.py",
+    "updated": "2026-11-28 19:35 SGT (RS13): story-ready primary facts appended to S1, S2, S3, S4, S6; S5 unchanged (no primary page has more). New facts end in a single 'Source: <url>'."
+  },
+  "stops": [
+    {
+      "stop_id": "S1",
+      "order": 1,
+      "name": "JTC LaunchPad @ one-north (start)",
+      "km_from_start": 0,
+      "lon_lat": [
+        103.787378,
+        1.297406
+      ],
+      "singapore_history": [
+        "LaunchPad began as part of the Ayer Rajah Industrial Estate, \"a flatted factory compound in Singapore for the light manufacturing industry\". The idea for LaunchPad came about in 2011, when the estate was \"slated for demolition\". Source: https://www.jtc.gov.sg/about-jtc/news-and-stories/feature-stories/launchpad-cradle-of-singapores-blossoming-startup-scene",
+        "one-north is a 200-hectare zone that the government launched in 2001 as a purpose-built high-tech district. Source: https://research.a-star.edu.sg/articles/features/biopolis-ten-years-on/",
+        "Zaha Hadid Architects lists its one-north masterplan as running from 2001 to 2019 for the Science Hub Development Group and JTC. Its idea was \"artificial landscape formation\" across a whole urban quarter. Source: https://www.zha.com/projects/masterplans/one-north-masterplan",
+        "one-north's masterplan, by Zaha Hadid Architects and Patrik Schumacher, folds the buildings over the existing hills, so paths and roads weave through and around them. Source: https://www.jtc.gov.sg/about-jtc/news-and-stories/feature-stories/where-to-go-in-one-north-the-a-to-z-guide",
+        "Zaha Hadid Architects says the one-north masterplan was the very first time the idea of artificial landscape formation was applied to an entire urban quarter. Source: https://www.zha.com/projects/masterplans/one-north-masterplan",
+        "JTC calls one-north one of the few designated car-lite areas in Singapore, built around walking paths, cycling routes and two MRT stations, one-north and Buona Vista. Source: https://www.jtc.gov.sg/about-jtc/news-and-stories/feature-stories/where-to-go-in-one-north-the-a-to-z-guide"
+      ],
+      "business_history": [
+        "JTC, NUS Enterprise, IMDA and Singtel Innov8 \"envisioned a different future\" for the factory compound. The hub reached more than 1,300 start-ups by 2022. Source: https://www.jtc.gov.sg/about-jtc/news-and-stories/feature-stories/launchpad-cradle-of-singapores-blossoming-startup-scene",
+        "LaunchPad @ one-north opened in 2015 and now spans seven blocks, including Block 71 Ayer Rajah Crescent. It has housed over 2,400 start-ups, including the unicorns Carousell, PatSnap and Nium. Source: https://www.jtc.gov.sg/about-jtc/news-and-stories/press-releases/jtc-unveils-refreshed-masterplan-for-launchpad (2 Mar 2026)",
+        "Next up is Kampong AI, \"slated for completion in 2028\". It will repurpose two blocks for up to 70 companies and over 200 residential units. Source: same JTC press release.",
+        "When LaunchPad officially opened in January 2015, with Prime Minister Lee Hsien Loong attending, the minister said its buildings would hold 35 incubators and some 500 start-ups. Source: https://www.meti.gov.sg/Newsroom/Speeches/2015/01/OPENING-ADDRESS-BY-MR-TEO-SER-LUCK-MINISTER-OF-STATE-FOR-TRADE-AND-INDUSTRY-AT-OFFICIAL-OPENING-OF-J",
+        "By 2022, more than 1,300 start-ups had been part of the LaunchPad community, and together they had generated over S$400 million in revenue. Source: https://www.jtc.gov.sg/about-jtc/news-and-stories/feature-stories/launchpad-cradle-of-singapores-blossoming-startup-scene",
+        "JTC's Sophia Ng explains the design as a playground for founders: \"In a playground, when children fall down, nobody laughs at them.\" Source: https://www.jtc.gov.sg/about-jtc/news-and-stories/feature-stories/launchpad-cradle-of-singapores-blossoming-startup-scene",
+        "Founders have told JTC they closed deals with investors at Timbre+, the food park on site, which gets livelier at night with live music. Source: https://www.jtc.gov.sg/about-jtc/news-and-stories/feature-stories/launchpad-cradle-of-singapores-blossoming-startup-scene",
+        "JTC's next project here, Kampong AI, is planned as the first integrated startup community in Singapore with both work and living spaces, due in 2028. Source: https://www.jtc.gov.sg/about-jtc/news-and-stories/press-releases/jtc-unveils-refreshed-masterplan-for-launchpad"
+      ],
+      "check": []
+    },
+    {
+      "stop_id": "S2",
+      "order": 2,
+      "name": "Buona Vista - where the walk joins the Rail Corridor",
+      "km_from_start": 1.66,
+      "lon_lat": [
+        103.79119,
+        1.30923
+      ],
+      "singapore_history": [
+        "Before the railway was built, this area was stream and marshland. NParks planted vegetated swales at the Buona Vista community node, a few hundred metres south between The Metropolis and Elementum, to \"recall the original stream and marshland landscape\". Sources: https://railcorridor.nparks.gov.sg/buona-vista-community-node/ and https://www.ura.gov.sg/news/media/pr24-16/",
+        "Buona Vista MRT station opened on 12 March 1988 as part of Phase 1B, Outram Park to Clementi. Its Circle Line platforms opened on 8 October 2011. [secondary] Source: https://en.wikipedia.org/wiki/Buona_Vista_MRT_station",
+        "NParks planted the first vegetated swales anywhere on the Rail Corridor here, recalling the stream and marshland that existed before the railway, and giving dragonflies new habitat, including the critically endangered sedge Lepironia articulata. Source: https://www.ura.gov.sg/news/media/pr24-16/",
+        "The children's playground at the Buona Vista node is the first playground along the Rail Corridor, designed around the corridor's own wilderness with varied textures and terrain. Source: https://railcorridor.nparks.gov.sg/buona-vista-community-node/",
+        "Under the North Buona Vista Link viaduct, a 900 square metre plug-and-play space doubles as a high-intensity workout circuit painted on the floor and a venue for community events. Source: https://railcorridor.nparks.gov.sg/buona-vista-community-node/",
+        "Since May 2023, NParks has worked with residents and the NUS Toddycats volunteers on long-term habitat work near the node, from clearing invasive species to OneMillionTrees planting sessions. Source: https://www.ura.gov.sg/news/media/pr24-16/"
+      ],
+      "business_history": [
+        "Biopolis, about 300 m east of the route, opened in September 2003 as \"the iconic centerpiece of Singapore's biomedical sciences research\". By 2013 it had grown from seven buildings to 13, with over 2,500 scientists and support staff. Source: https://research.a-star.edu.sg/articles/features/biopolis-ten-years-on/",
+        "The 1.6 ha Buona Vista community node was developed by a private developer, Ho Bee Land, \"in collaboration with\" JTC, NParks and URA. It opened on 22 April 2024 as \"the fourth node of the Rail Corridor, and the first along its southern stretch\". Source: https://www.ura.gov.sg/news/media/pr24-16/",
+        "Fusionopolis, passed at the start of the walk, is \"One of eight key precincts in one-north\". Source: https://www.jtc.gov.sg/about-jtc/news-and-stories/feature-stories/where-to-go-in-one-north-the-a-to-z-guide",
+        "To get this stretch of the corridor going, JTC brought forward the development of the neighbouring Elementum site, and the private developer Ho Bee Land built the node with JTC, NParks and URA. Source: https://www.ura.gov.sg/news/media/pr24-16/",
+        "Biopolis, just east of here, was led in its construction by the famed architect Zaha Hadid. Source: https://research.a-star.edu.sg/articles/features/biopolis-ten-years-on/",
+        "A*STAR says Singapore's biomedical sector grew fivefold, from S$6 billion of GDP in 2000 to S$29.4 billion in 2012, the decade Biopolis grew up. Source: https://research.a-star.edu.sg/articles/features/biopolis-ten-years-on/",
+        "A*STAR chairman Lim Chuan Poh credits Biopolis's success to the convergence of science, medicine and engineering, and to open innovation partnerships. Source: https://research.a-star.edu.sg/articles/features/biopolis-ten-years-on/",
+        "When the Buona Vista node opened in April 2024, URA also launched a public ideas competition, \"From Dreams to Rail-ity\", for the future of the old Tanjong Pagar Railway Station. Source: https://www.ura.gov.sg/news/media/pr24-16/"
+      ],
+      "check": [
+        3,
+        4,
+        8
+      ]
+    },
+    {
+      "stop_id": "S3",
+      "order": 3,
+      "name": "Under the Holland Road bridge (mid-corridor)",
+      "km_from_start": 2.91,
+      "lon_lat": [
+        103.78479,
+        1.31813
+      ],
+      "singapore_history": [
+        "The first line opened on 1 January 1903, when the Singapore to Bukit Timah section of the Singapore-Kranji Railway began running, with its town end at Tank Road. Source: https://www.roots.gov.sg/places/places-landing/places/landmarks/bukit-timah-heritage-trail-kampong-life-trail/former-bukit-timah-railway-station",
+        "In 1929 the railway was realigned to serve a new terminus at Tanjong Pagar, which began operations in 1932 (same Roots source). Today the corridor's southern stretch runs from Bukit Timah Railway Station to Spooner Road (https://www.ura.gov.sg/Corporate/Media-Room/Media-Releases/pr21-05). Tanjong Pagar station was \"officially opened ... on 2 May 1932\" and ran \"until 30 June 2011\". Source: https://www.roots.gov.sg/en/places/places-landing/Places/national-monuments/former-tanjong-pagar-railway-station",
+        "On 1 July 2011, Singapore resumed \"ownership over all Malayan Railway land south of Woodlands Train Checkpoint\", and the station was \"relocated from Tanjong Pagar to Woodlands Train Checkpoint\". Source: https://www.mfa.gov.sg/newsroom/press-statements-transcripts-and-photos/mfa-press-statement-and-comments-by-minister-for-foreign-affairs-k-shanmugam-implementation-of-the-p-01-jul-2011/",
+        "Before the Causeway, passengers travelling to Malaya had to get off the train at Kranji and take a steam ferry across to Johor. Source: https://www.roots.gov.sg/en/places/places-landing/Places/national-monuments/former-tanjong-pagar-railway-station",
+        "The line opened in two steps in 1903: Singapore to Bukit Timah on 1 January, then Bukit Timah to Woodlands on 10 April. Source: https://www.roots.gov.sg/places/places-landing/places/landmarks/bukit-timah-heritage-trail-kampong-life-trail/former-bukit-timah-railway-station",
+        "At the 1932 opening of the Tanjong Pagar terminus, the railway's general manager John Strachan said it had \"architectural features more worthy of the city of Singapore than the shed at Tank Road\". Source: https://www.roots.gov.sg/en/places/places-landing/Places/national-monuments/former-tanjong-pagar-railway-station",
+        "The Governor of the Straits Settlements called the new Tanjong Pagar station \"one of the nodal points in the whole world\" in its scheme of communications. Source: https://www.roots.gov.sg/en/places/places-landing/Places/national-monuments/former-tanjong-pagar-railway-station",
+        "Tanjong Pagar's central hall is 22 metres high, and its murals are made of about 9,000 ceramic tiles. Source: https://www.roots.gov.sg/en/places/places-landing/Places/national-monuments/former-tanjong-pagar-railway-station",
+        "The last train out of Tanjong Pagar, on 30 June 2011, was driven by Sultan Ibrahim Ismail of Johor. Source: https://www.roots.gov.sg/en/places/places-landing/Places/national-monuments/former-tanjong-pagar-railway-station",
+        "After the land came back, the 24 km Rail Corridor was kept as a green spine for recreation, community activities and nature. Source: https://www.ura.gov.sg/Corporate/Media-Room/Media-Releases/pr21-05",
+        "The Rail Corridor is deliberately not lit at night, so that nocturnal wildlife can move along it. Source: https://railcorridor.nparks.gov.sg/"
+      ],
+      "business_history": [
+        "In the 1910s the line was sold to the Federated Malay States Railway. Ownership later passed to its successor, Keretapi Tanah Melayu (KTM). Source: https://www.roots.gov.sg/places/places-landing/places/landmarks/bukit-timah-heritage-trail-kampong-life-trail/former-bukit-timah-railway-station",
+        "The railway land was settled by a land swap. Singapore vested \"four parcels of land in Marina South and two parcels in Ophir-Rochor\" in a joint company, M+S Pte Ltd, 60% held by Malaysia's Khazanah Nasional and 40% by Temasek. Source: the MFA statement above.",
+        "The terminus was sited for trade. Tanjong Pagar's position near the docks let goods from the Malayan interior reach the harbour quickly. Source: the Roots Tanjong Pagar page above.",
+        "The railway land had belonged to Malaysia under a 1918 Railway Ordinance, and was returned to Singapore in exchange for other plots downtown. Source: https://www.roots.gov.sg/en/places/places-landing/Places/national-monuments/former-tanjong-pagar-railway-station",
+        "The 2011 handover carried out the Points of Agreement on Malayan Railway Land, built on joint statements made by the two governments on 24 May, 22 June and 20 September 2010. Source: https://www.mfa.gov.sg/newsroom/press-statements-transcripts-and-photos/mfa-press-statement-and-comments-by-minister-for-foreign-affairs-k-shanmugam-implementation-of-the-p-01-jul-2011/"
+      ],
+      "check": [
+        8
+      ]
+    },
+    {
+      "stop_id": "S4",
+      "order": 4,
+      "name": "Former Bukit Timah Railway Station",
+      "km_from_start": 4.81,
+      "lon_lat": [
+        103.78113,
+        1.334268
+      ],
+      "singapore_history": [
+        "The station was built in 1932 near King Albert Park on higher ground, to avoid the flooding that had disrupted the earlier station. It is single-storey with an open platform, built in the style of small UK town stations. Source: https://www.roots.gov.sg/places/places-landing/places/landmarks/bukit-timah-heritage-trail-kampong-life-trail/former-bukit-timah-railway-station",
+        "URA gave it conservation status in 2011 (same Roots source). NParks calls it \"one of two extant railway stations in Singapore\". Source: https://railcorridor.nparks.gov.sg/bukit-timah-railway-station/",
+        "On 30 June 2011 the last train after the final KTM Senandung Sutera (SS) 24 service passed Bukit Timah Station on its final journey. The SS24 was the last train to leave Tanjong Pagar for Kuala Lumpur. Source: National Museum of Singapore collection, https://www.roots.gov.sg/Collection-Landing/listing/1214813",
+        "Station masters once controlled the rail traffic from the station's Signal Room, which now holds a replica of the signals diagram that visitors can look into. Source: https://railcorridor.nparks.gov.sg/bukit-timah-railway-station/",
+        "Roots calls Bukit Timah the only suburban station on the line that still stands today. Source: https://www.roots.gov.sg/places/places-landing/places/landmarks/bukit-timah-heritage-trail-kampong-life-trail/former-bukit-timah-railway-station",
+        "When URA restored the buildings, it added ramps, because houses of that era were usually raised a foot above the ground to keep out floodwater in heavy rain. Source: https://www.ura.gov.sg/conservation/find-a-building/conservation-portal/btrs-00002/",
+        "Around 1900, a railway line was being built through Bukit Timah to speed up movement between the town and the interior; it became the line many Singaporeans later rode to Malaysia. Source: https://www.roots.gov.sg/stories-landing/stories/community-heritage-trail-bukit-timah/story"
+      ],
+      "business_history": [
+        "Because it was close to the former Singapore Turf Club, the station served as an unloading point for racehorses. Source: the Roots station page above.",
+        "It reopened on 1 July 2022 as a community node and heritage gallery. The old Railway Staff Quarters is now the 1932 Story Cafe. Source: https://railcorridor.nparks.gov.sg/bukit-timah-railway-station/",
+        "URA describes the site as a 4.3-hectare node at around the midway point of the 24 km Rail Corridor (https://www.ura.gov.sg/conservation/find-a-building/conservation-portal/btrs-00002/). Its restoration won a 2024 URA Architectural Heritage Award, Award for Conservation (Distinction) (https://www.ura.gov.sg/conservation/architectural-heritage-awards/past-aha-winners/).",
+        "The Railway Staff Quarters next door were originally built to house railway workers during the line's working days, and today they are the 1932 Story Cafe. Source: https://railcorridor.nparks.gov.sg/bukit-timah-railway-station/",
+        "The 4 km Rail Corridor (Central) stretch, from Hillview to Bukit Timah Railway Station, reopened in March 2021 with over 1,500 native trees and shrubs planted and eight new access points. Source: https://www.ura.gov.sg/Corporate/Media-Room/Media-Releases/pr21-05",
+        "Before reopening it, the agencies consulted residents, the public and the Friends of Rail Corridor, who asked to keep the greenery and the railway heritage and to make it safe and accessible for all ages. Source: https://www.ura.gov.sg/Corporate/Media-Room/Media-Releases/pr21-05"
+      ],
+      "check": [
+        1,
+        8
+      ]
+    },
+    {
+      "stop_id": "S5",
+      "order": 5,
+      "name": "Bukit Timah Truss Bridge (south end)",
+      "km_from_start": 5.05,
+      "lon_lat": [
+        103.7811,
+        1.33644
+      ],
+      "singapore_history": [
+        "URA lists the \"Bukit Timah Truss Bridge\" as a Conserved Structure in the \"Railway Bridge At Bukit Timah Road Conservation Area\". Source: https://www.ura.gov.sg/conservation/find-a-building/conservation-portal/btrb-00001/",
+        "Two railway truss bridges are conserved: this one on Bukit Timah Road near King Albert Park, and one at Fuyong Estate. Source: https://www.roots.gov.sg/places/places-landing/places/landmarks/bukit-timah-heritage-trail-kampong-life-trail/former-bukit-timah-railway-station",
+        "It was built in 1932 at the seventh mile of Bukit Timah Road, after the railway was diverted, and it spans Bukit Timah Road and Dunearn Road. [secondary] Source: https://en.wikipedia.org/wiki/Bukit_Timah_Truss_Bridge"
+      ],
+      "business_history": [
+        "The line it carries was a trade artery. After the Causeway opened in 1923, trains could cross the Johor Strait, and tin and rubber moved more freely between Penang and Singapore. Source: the Roots station page above.",
+        "In the Rail Corridor (Central) works, which began in 2019 and reopened on 22 March 2021, the conserved bridges received railings and improved flooring for safety and inclusiveness. Source: https://www.ura.gov.sg/Corporate/Media-Room/Media-Releases/pr21-05",
+        "The \"Bukit Timah Truss Bridges\" won a 2024 URA Architectural Heritage Award, Award for Conservation. Source: https://www.ura.gov.sg/conservation/architectural-heritage-awards/past-aha-winners/"
+      ],
+      "check": [
+        4
+      ]
+    },
+    {
+      "stop_id": "S6",
+      "order": 6,
+      "name": "King Albert Park MRT, Exit A (end)",
+      "km_from_start": 5.28,
+      "lon_lat": [
+        103.78314,
+        1.33555
+      ],
+      "singapore_history": [
+        "Bukit Timah Road was built \"from the 1830s to 1840s\" and \"Completed in 1845\", connecting Kranji to the city's south. Source: https://www.roots.gov.sg/stories-landing/stories/community-heritage-trail-bukit-timah/story",
+        "\"Opened in 1903, the Singapore-Kranji Railway\" \"precipitated the growth of Bukit Timah as a residential suburb\". Source: https://www.roots.gov.sg/places/places-landing/trails/Bukit-Timah-Heritage-Trail-Kampong-Life-Trail",
+        "The station was first announced as \"Blackmore\" in July 2008, and the name \"King Albert Park\" was chosen by public poll in July 2009. [secondary] Source: https://en.wikipedia.org/wiki/King_Albert_Park_MRT_station",
+        "British authorities built Bukit Timah Road from the 1830s to the 1840s to bring the island's interior under colonial control. Source: https://www.roots.gov.sg/stories-landing/stories/community-heritage-trail-bukit-timah/story"
+      ],
+      "business_history": [
+        "Downtown Line 2 and its 12 stations were opened on 26 December 2015 \"as promised by end 2015\". The line was first proposed in 2001 as the Bukit Timah Line and broke ground in 2007. PM Lee hoped \"the morning traffic jams on Bukit Timah Road can become a thing of the past\". Source: https://www.pmo.gov.sg/newsroom/pm-lee-hsien-loong-opening-downtown-line-2-26-december-2015/ (the station opened to the public on 27 December 2015 [secondary], https://en.wikipedia.org/wiki/King_Albert_Park_MRT_station)",
+        "King Albert Park once had a \"spacious two-storey\" McDonald's, opened in 1991 and closed in 2014. Source: https://www.roots.gov.sg/stories-landing/stories/community-heritage-trail-bukit-timah/story",
+        "One stop up the line, Beauty World \"started out as an amusement park during the Japanese Occupation\" and was \"converted into a marketplace in 1947\". Source: same Roots story.",
+        "When McDonald's Place at King Albert Park opened in 1991 it was the biggest McDonald's in Singapore, and it also housed the company's headquarters and a staff training centre. Source: https://www.roots.gov.sg/stories-landing/stories/community-heritage-trail-bukit-timah/story",
+        "Students used its 433 seats to study during exams; one former Nan Hua Secondary student, David Lim, remembered: \"We would have lunch, read books, study and enjoy the air-con.\" Source: https://www.roots.gov.sg/stories-landing/stories/community-heritage-trail-bukit-timah/story",
+        "Tunnelling the Downtown Line under Bukit Timah hit granite so hard that crews managed one metre a day instead of the usual eight to ten, with boulders the size of double-decker buses. Source: https://www.pmo.gov.sg/newsroom/pm-lee-hsien-loong-opening-downtown-line-2-26-december-2015/",
+        "In 2013 a major contractor went bankrupt; Minister Lui Tuck Yew brought in new contractors, and the line still recovered its six-month delay. Source: https://www.pmo.gov.sg/newsroom/pm-lee-hsien-loong-opening-downtown-line-2-26-december-2015/",
+        "To build the line, LTA diverted Bukit Timah Road more than 30 times in five years, and the campaign slogan was \"Give Your Car a Break\". Source: https://www.pmo.gov.sg/newsroom/pm-lee-hsien-loong-opening-downtown-line-2-26-december-2015/"
+      ],
+      "check": [
+        4,
+        6
+      ]
+    }
+  ],
+  "check": [
+    {
+      "item": 1,
+      "stops": [
+        "S4"
+      ],
+      "text": "Lighting hours. NParks writes that lighting is provided \"(from 7am to 7pm)\" at certain access points and at the station node. If that is not a typo, the station grounds may be dark after 19:00. Plan the 18:00 start either way."
+    },
+    {
+      "item": 2,
+      "stops": [],
+      "text": "Thin step margin. On the planning figure the margin is 41 steps. The uncounted station walking (about 400 steps) and the optional bridge detour (about 363 steps) are the buffer. A walker with a shorter stride will overshoot (10,673 at 1,350 per km)."
+    },
+    {
+      "item": 3,
+      "stops": [
+        "S2"
+      ],
+      "text": "Biopolis date. A*STAR says Biopolis opened in September 2003, but a JTC guide says it was \"completed in 2001\" (https://www.jtc.gov.sg/about-jtc/news-and-stories/feature-stories/where-to-go-in-one-north-the-a-to-z-guide). This pack uses A*STAR's date, as A*STAR is the main occupant."
+    },
+    {
+      "item": 4,
+      "stops": [
+        "S2",
+        "S5",
+        "S6"
+      ],
+      "text": "Secondary facts. The truss bridge's build year and the roads it spans, Buona Vista MRT's opening dates and King Albert Park's naming poll come from Wikipedia. Primary sources could not be read: NLB Infopedia and NewspaperSG returned no text to the fetcher, and CNA refused the fetch."
+    },
+    {
+      "item": 5,
+      "stops": [],
+      "text": "Route data. The route comes from OpenStreetMap through a public router, not from an on-site check. Closures can appear at short notice, so check https://railcorridor.nparks.gov.sg/ on the morning of the demo."
+    },
+    {
+      "item": 6,
+      "stops": [
+        "S6"
+      ],
+      "text": "Train times. These come from a third-party open-data router (Transitous) for a Saturday evening, so treat them as indicative."
+    },
+    {
+      "item": 7,
+      "stops": [],
+      "text": "The pond's name. \"Dragonfly Pond\" is OpenStreetMap's name. NParks' park pages do not use it, so the companion could call it \"the pond by the Kallang River in Bishan-Ang Mo Kio Park\"."
+    },
+    {
+      "item": 8,
+      "stops": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "text": "Weather. Afternoon and early-evening thunderstorms are typical in this season, and the corridor has no shelter between 1.66 km and 4.8 km."
+    }
+  ]
+}
