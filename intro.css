@@ -1,0 +1,60 @@
+/* Kaki - the cover (also the loading screen) and the intro steps (Kong 20:00). Golden Hour's tokens, which sky.js
+   paints with the live sky, so the cover is the colour of the sky outside. One question per screen. */
+
+.intro {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+  color: var(--ink);
+  background:
+    radial-gradient(120% 70% at 50% 18%, color-mix(in srgb, var(--glow) 38%, transparent) 0%, transparent 60%),
+    linear-gradient(180deg, var(--page) 0%, var(--paper) 72%);
+  transition: opacity 0.45s ease;
+}
+.intro.done { opacity: 0; pointer-events: none; }
+.intro[hidden] { display: none; }
+.intro-card { width: 100%; max-width: 440px; position: relative; min-height: 420px; display: flex; flex-direction: column; justify-content: center; }
+
+.intro-step { display: none; flex-direction: column; align-items: center; text-align: center; gap: 14px; animation: introIn 0.35s ease; }
+.intro[data-step="cover"] .intro-step[data-step="cover"],
+.intro[data-step="name"] .intro-step[data-step="name"],
+.intro[data-step="home"] .intro-step[data-step="home"],
+.intro[data-step="perms"] .intro-step[data-step="perms"],
+.intro[data-step="ready"] .intro-step[data-step="ready"] { display: flex; }
+@keyframes introIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* The orb breathes slowly on the cover. */
+body .intro .intro-orb { width: 132px; height: 132px; flex: none; margin-bottom: 6px; animation: breathe 4.2s ease-in-out infinite; }
+body .intro .intro-orb.small { width: 88px; height: 88px; }
+.intro-orb .ring { animation: pulse 4.2s ease-out infinite; }
+@keyframes breathe { 0%, 100% { transform: scale(0.94); } 50% { transform: scale(1.04); } }
+
+body .intro .intro-mark { font-size: 76px; line-height: 1; letter-spacing: -0.03em; }
+.intro-line { margin: 0; font: var(--caption-weight, 500) 22px/1.3 var(--caption-font, var(--display)); }
+.intro-q { margin: 0; font: var(--display-weight, 700) 30px/1.15 var(--display); letter-spacing: -0.01em; }
+.intro-p { margin: 0; font: 500 16px/1.45 var(--body); color: var(--mute); max-width: 340px; }
+.intro-small { margin: 4px 0 0; font: 500 13px var(--body); color: var(--mute); }
+
+.intro-input {
+  width: 100%; max-width: 340px; height: 54px; padding: 0 18px; margin-top: 6px;
+  border-radius: 16px; border: 1.5px solid var(--track); background: var(--paper); color: var(--ink);
+  font: 600 19px var(--body); text-align: center; outline: none;
+}
+.intro-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.intro-actions { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 8px; width: 100%; }
+body .intro .intro-btn { width: 100%; max-width: 340px; height: 56px; font-size: 18px; }
+body .intro .intro-btn:disabled { opacity: 0.6; cursor: default; }
+.intro-link { background: none; border: 0; color: var(--label); font: 600 15px var(--body); padding: 10px 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+.intro-dots { position: absolute; left: 0; right: 0; bottom: -28px; display: flex; justify-content: center; gap: 8px; }
+.intro[data-step="cover"] .intro-dots { display: none; }
+.intro-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--track); }
+.intro-dots i.on { background: var(--accent); }
+
+@media (min-width: 900px) {
+  body .intro .intro-mark { font-size: 96px; }
+  .intro-card { min-height: 480px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body .intro .intro-orb, .intro-orb .ring, .intro-step { animation: none; }
+}
